@@ -1,0 +1,99 @@
+<section class="dashboard">
+  <mat-card appearance="outlined" class="filter-card">
+    <mat-card-header class="filter-card-header">
+      <mat-icon class="filter-header-icon">manage_search</mat-icon>
+      <div class="filter-header-text">
+        <mat-card-title>Search &amp; filter</mat-card-title>
+      </div>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="filterForm" class="filter-grid">
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Search by name or actor</mat-label>
+          <mat-icon matPrefix class="field-prefix">search</mat-icon>
+          <input matInput formControlName="searchText" placeholder="e.g. Harry, Emma…" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>House</mat-label>
+          <mat-icon matPrefix class="field-prefix">castle</mat-icon>
+          <mat-select formControlName="house">
+            <mat-option value="">All Houses</mat-option>
+            @for (house of houses(); track house) {
+              <mat-option [value]="house">{{ house }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <div class="checkbox-wrap">
+          <mat-checkbox formControlName="aliveOnly" color="primary">
+            Alive characters only
+          </mat-checkbox>
+        </div>
+
+        <div class="view-toggle">
+          <span class="view-label">Layout</span>
+          <mat-button-toggle-group
+            [ngModel]="cardView()"
+            (ngModelChange)="cardView.set($event)"
+            [ngModelOptions]="{ standalone: true }"
+            hideSingleSelectionIndicator
+            class="view-toggle-group"
+          >
+            <mat-button-toggle value="grid">
+              <mat-icon>grid_view</mat-icon>
+              Grid
+            </mat-button-toggle>
+            <mat-button-toggle value="list">
+              <mat-icon>view_list</mat-icon>
+              List
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  @if (loading()) {
+    <mat-card appearance="outlined" class="loading-card">
+      <mat-card-content class="center-state">
+        <mat-progress-spinner mode="indeterminate" diameter="44" />
+        <p class="loading-caption">Summoning characters from the API…</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (error()) {
+    <mat-card appearance="outlined" class="state-card state-card--error">
+      <mat-card-content class="state-inner">
+        <mat-icon class="state-icon">cloud_off</mat-icon>
+        <p class="error-text">{{ error() }}</p>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    @let filteredCharacters = (characters() | characterFilter : filterForm.value.searchText! : filterForm.value.house! : filterForm.value.aliveOnly!);
+
+    @if (filteredCharacters.length === 0) {
+      <mat-card appearance="outlined" class="state-card state-card--empty">
+        <mat-card-content class="state-inner">
+          <mat-icon class="state-icon">filter_alt_off</mat-icon>
+          <p class="empty-title">No matches</p>
+          <p class="empty-hint">Try clearing search text or widening your house filter.</p>
+        </mat-card-content>
+      </mat-card>
+    } @else {
+      <div class="results-header">
+        <span class="results-count">
+          <mat-icon>groups</mat-icon>
+          <strong>{{ filteredCharacters.length }}</strong>
+          <span class="results-label">
+            {{ filteredCharacters.length === 1 ? 'character' : 'characters' }}
+          </span>
+        </span>
+      </div>
+      <div class="results" [class.list-view]="cardView() === 'list'">
+        @for (character of filteredCharacters; track character.id) {
+          <app-hp-character-card [character]="character" />
+        }
+      </div>
+    }
+  }
+</section>

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/101523555-lab-test2-comp3133/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

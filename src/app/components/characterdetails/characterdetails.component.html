@@ -1,0 +1,115 @@
+<div class="details-page">
+  <button matButton="outlined" type="button" routerLink="/" class="back-btn">
+    <mat-icon>arrow_back</mat-icon>
+    Back to list
+  </button>
+
+  @if (loading()) {
+    <mat-card appearance="outlined" class="loading-card">
+      <mat-card-content class="center-state">
+        <mat-progress-spinner mode="indeterminate" diameter="48" />
+        <p class="loading-caption">Loading character details…</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (error()) {
+    <mat-card appearance="outlined" class="state-card state-card--error">
+      <mat-card-content class="state-inner">
+        <mat-icon class="state-icon">error_outline</mat-icon>
+        <p class="error-text">{{ error() }}</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (character(); as c) {
+    <mat-card appearance="outlined" class="detail-card">
+      <mat-card-header class="detail-card-header">
+        <mat-icon class="detail-header-icon">badge</mat-icon>
+        <div>
+          <mat-card-title class="detail-name">{{ c.name }}</mat-card-title>
+          <mat-card-subtitle>Played by {{ c.actor || 'Unknown' }}</mat-card-subtitle>
+        </div>
+      </mat-card-header>
+
+      @if (c.image) {
+        <img mat-card-image [src]="c.image" [alt]="c.name" class="detail-hero" />
+      } @else {
+        <div class="detail-hero-placeholder">
+          <mat-icon>hide_image</mat-icon>
+          <span>No image available</span>
+        </div>
+      }
+
+      <mat-card-content class="detail-content">
+        <h3 class="section-label">Profile</h3>
+        <mat-list class="detail-list" lines="two">
+          <mat-list-item>
+            <span matListItemTitle>Name</span>
+            <span matListItemLine>{{ c.name }}</span>
+          </mat-list-item>
+          <mat-divider />
+          <mat-list-item>
+            <span matListItemTitle>Species</span>
+            <span matListItemLine>{{ c.species || '—' }}</span>
+          </mat-list-item>
+          <mat-divider />
+          <mat-list-item>
+            <span matListItemTitle>House</span>
+            <span matListItemLine>
+              @switch (c.house) {
+                @case ('Gryffindor') {
+                  Gryffindor
+                }
+                @case ('Slytherin') {
+                  Slytherin
+                }
+                @case ('Ravenclaw') {
+                  Ravenclaw
+                }
+                @case ('Hufflepuff') {
+                  Hufflepuff
+                }
+                @default {
+                  {{ c.house || '—' }}
+                }
+              }
+            </span>
+          </mat-list-item>
+          <mat-divider />
+          <mat-list-item>
+            <span matListItemTitle>Wizard</span>
+            <span matListItemLine>{{ c.wizard ? 'Yes' : 'No' }}</span>
+          </mat-list-item>
+          <mat-divider />
+          <mat-list-item>
+            <span matListItemTitle>Ancestry</span>
+            <span matListItemLine>{{ c.ancestry || '—' }}</span>
+          </mat-list-item>
+        </mat-list>
+
+        <h3 class="section-label">Wand</h3>
+        <mat-list class="detail-list" lines="two">
+          <mat-list-item>
+            <span matListItemTitle>Wood</span>
+            <span matListItemLine>{{ c.wand.wood || '—' }}</span>
+          </mat-list-item>
+          <mat-divider />
+          <mat-list-item>
+            <span matListItemTitle>Core</span>
+            <span matListItemLine>{{ c.wand.core || '—' }}</span>
+          </mat-list-item>
+          <mat-divider />
+          <mat-list-item>
+            <span matListItemTitle>Length</span>
+            <span matListItemLine>{{ c.wand.length != null ? c.wand.length : '—' }}</span>
+          </mat-list-item>
+        </mat-list>
+
+        <h3 class="section-label">Casting</h3>
+        <mat-list class="detail-list" lines="two">
+          <mat-list-item>
+            <span matListItemTitle>Actor</span>
+            <span matListItemLine>{{ c.actor || '—' }}</span>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

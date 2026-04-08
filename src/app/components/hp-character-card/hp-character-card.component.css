@@ -1,0 +1,200 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.character-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--app-radius-md, 12px);
+  overflow: hidden;
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms ease;
+  box-shadow: var(--app-shadow-soft, 0 2px 8px rgba(0, 0, 0, 0.06));
+}
+
+.character-card:hover {
+  box-shadow: var(--app-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.card-image {
+  object-fit: cover;
+  width: 100%;
+  max-height: 220px;
+  margin: 0 !important;
+}
+
+.card-image-placeholder {
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: linear-gradient(
+    145deg,
+    var(--mat-sys-surface-container-high),
+    var(--mat-sys-surface-container)
+  );
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.85rem;
+}
+
+.card-image-placeholder mat-icon {
+  font-size: 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  opacity: 0.7;
+}
+
+mat-card-header {
+  padding-top: 0.5rem;
+}
+
+mat-card-title {
+  font-family: var(--app-display-font, Georgia, serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+mat-card-subtitle {
+  opacity: 0.9;
+}
+
+.meta-line,
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.4rem 0;
+  font-size: 0.9rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.status-line.status-deceased {
+  color: var(--mat-sys-on-surface-variant);
+  opacity: 0.85;
+}
+
+.inline-icon {
+  font-size: 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--mat-sys-primary);
+  opacity: 0.9;
+}
+
+.house-chips {
+  margin: 0.35rem 0 0.65rem;
+}
+
+/*
+ * House labels: accents built only from Material theme tokens (primary / tertiary / surface),
+ * not movie house hex colors — keeps the UI in the Azure Material palette.
+ */
+.chip-gryffindor {
+  --mat-chip-elevated-container-color: color-mix(
+    in srgb,
+    var(--mat-sys-primary) 24%,
+    var(--mat-sys-surface)
+  );
+  --mat-chip-label-text-color: var(--mat-sys-primary);
+}
+
+.chip-slytherin {
+  --mat-chip-elevated-container-color: color-mix(
+    in srgb,
+    var(--mat-sys-tertiary) 22%,
+    var(--mat-sys-surface)
+  );
+  --mat-chip-label-text-color: var(--mat-sys-tertiary);
+}
+
+.chip-ravenclaw {
+  --mat-chip-elevated-container-color: color-mix(
+    in srgb,
+    var(--mat-sys-primary) 12%,
+    var(--mat-sys-surface-container-highest)
+  );
+  --mat-chip-label-text-color: color-mix(
+    in srgb,
+    var(--mat-sys-primary) 65%,
+    var(--mat-sys-on-surface)
+  );
+}
+
+.chip-hufflepuff {
+  --mat-chip-elevated-container-color: var(--mat-sys-surface-container-high);
+  --mat-chip-label-text-color: var(--mat-sys-on-surface-variant);
+  outline: 1px solid var(--mat-sys-outline-variant);
+  outline-offset: -1px;
+}
+
+mat-card-actions {
+  padding: 0.35rem 1rem 1rem;
+  margin-top: auto;
+}
+
+mat-card-actions a mat-icon {
+  margin-right: 0.35rem;
+  vertical-align: middle;
+  font-size: 1.1rem;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* List layout: horizontal card when inside list view grid */
+:host-context(.list-view) .character-card {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+:host-context(.list-view) .character-card > img.card-image,
+:host-context(.list-view) .character-card > .card-image-placeholder {
+  width: 168px;
+  min-width: 168px;
+  max-height: none;
+  align-self: stretch;
+  object-fit: cover;
+}
+
+:host-context(.list-view) .character-card > .card-image-placeholder {
+  min-height: 160px;
+  height: auto;
+}
+
+:host-context(.list-view) .character-card > img.card-image {
+  min-height: 160px;
+  height: 100%;
+}
+
+:host-context(.list-view) mat-card-actions {
+  align-self: flex-end;
+  padding-bottom: 1rem;
+}
+
+@media (max-width: 600px) {
+  :host-context(.list-view) .character-card {
+    flex-direction: column;
+  }
+
+  :host-context(.list-view) .character-card > img.card-image,
+  :host-context(.list-view) .character-card > .card-image-placeholder {
+    width: 100%;
+    min-width: 100%;
+    min-height: 180px;
+    max-height: 220px;
+    height: auto;
+  }
+}

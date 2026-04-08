@@ -1,0 +1,56 @@
+<mat-card appearance="outlined" class="character-card">
+  @if (character().image) {
+    <img mat-card-image [src]="character().image" [alt]="character().name" class="card-image" />
+  } @else {
+    <div class="card-image-placeholder">
+      <mat-icon>person_off</mat-icon>
+      <span>No portrait</span>
+    </div>
+  }
+
+  <div class="card-body">
+    <mat-card-header>
+      <mat-card-title>{{ character().name }}</mat-card-title>
+      <mat-card-subtitle>{{ character().actor || 'Actor unknown' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p class="meta-line">
+        <mat-icon inline class="inline-icon">pets</mat-icon>
+        <span>{{ character().species || 'Unknown species' }}</span>
+      </p>
+
+      <mat-chip-set class="house-chips" aria-label="House">
+        @switch (character().house) {
+          @case ('Gryffindor') {
+            <mat-chip class="chip-gryffindor">Gryffindor</mat-chip>
+          }
+          @case ('Slytherin') {
+            <mat-chip class="chip-slytherin">Slytherin</mat-chip>
+          }
+          @case ('Ravenclaw') {
+            <mat-chip class="chip-ravenclaw">Ravenclaw</mat-chip>
+          }
+          @case ('Hufflepuff') {
+            <mat-chip class="chip-hufflepuff">Hufflepuff</mat-chip>
+          }
+          @default {
+            <mat-chip>No House</mat-chip>
+          }
+        }
+      </mat-chip-set>
+
+      <p class="status-line" [class.status-deceased]="!character().alive">
+        <mat-icon inline class="inline-icon">{{ character().alive ? 'favorite' : 'cancel' }}</mat-icon>
+        <span>{{ character().alive ? 'Alive' : 'Deceased' }}</span>
+      </p>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <a matButton="filled" [routerLink]="['/character', character().id]">
+        <mat-icon>arrow_forward</mat-icon>
+        Details
+      </a>
+    </mat-card-actions>
+  </div>
+</mat-card>

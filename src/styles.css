@@ -1,0 +1,35 @@
+/* App-wide design tokens and polish */
+:root {
+  --app-display-font: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  /* Page wash: only Material surface + primary tint (matches Azure theme) */
+  --app-page-bg: linear-gradient(
+    165deg,
+    var(--mat-sys-surface-container-lowest) 0%,
+    var(--mat-sys-surface) 45%,
+    color-mix(in srgb, var(--mat-sys-primary) 8%, var(--mat-sys-surface)) 100%
+  );
+  --app-radius-lg: 16px;
+  --app-radius-md: 12px;
+  /* Elevation from theme shadow color, not raw black */
+  --app-shadow-soft: 0 2px 8px color-mix(in srgb, var(--mat-sys-shadow) 8%, transparent),
+    0 8px 24px color-mix(in srgb, var(--mat-sys-shadow) 5%, transparent);
+  --app-shadow-hover: 0 6px 20px color-mix(in srgb, var(--mat-sys-primary) 12%, transparent),
+    0 12px 32px color-mix(in srgb, var(--mat-sys-shadow) 8%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--app-page-bg);
+  background-attachment: fixed;
+}
+
+/* Focus visibility for keyboard users */
+a:focus-visible,
+button:focus-visible,
+mat-checkbox:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+}

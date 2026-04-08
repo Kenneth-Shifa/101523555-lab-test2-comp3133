@@ -1,0 +1,13 @@
+<mat-toolbar color="primary">
+  <mat-icon class="toolbar-icon">auto_stories</mat-icon>
+  <h1 class="toolbar-title">{{ title() }}</h1>
+</mat-toolbar>
+
+<div class="student-banner">
+  <mat-icon inline>badge</mat-icon>
+  <span>{{ studentName() }} · Student ID {{ studentId() }}</span>
+</div>
+
+<main class="content">
+  <router-outlet />
+</main>
